@@ -1,0 +1,60 @@
+name: ASVP Frontend CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-qa:
+    name: TypeScript, ESLint, Prettier, Vitest, Build & Audits
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout frontend repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Run actionlint
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/repo:ro" -w /repo \
+            rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+
+      - name: Run Gitleaks
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/repo:ro" \
+            zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            detect --source=/repo --verbose --redact
+
+      - name: Run npm ci, checks, coverage, standalone build & npm audit
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/app" -w /app \
+            node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 \
+            sh -c "
+              npm ci &&
+              npm run typecheck &&
+              npm run lint &&
+              npm run format:check &&
+              npm run test:coverage &&
+              npm run build &&
+              npm audit --audit-level=high
+            "
+
+      - name: Upload frontend coverage & build manifest
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frontend-reports
+          retention-days: 14
+          path: |
+            coverage/
+            dist/build/manifest.json
