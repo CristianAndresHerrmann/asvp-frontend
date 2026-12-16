@@ -7,6 +7,8 @@ export interface EnvironmentInfo {
   dbConnection: string;
   evidenceDisk: string;
   recentRunCount: number;
+  projectCount?: number;
+  verificationRunCount?: number;
 }
 
 export type ExecutionStatus = 'queued' | 'running' | 'completed' | 'failed';

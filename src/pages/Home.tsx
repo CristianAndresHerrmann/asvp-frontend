@@ -13,11 +13,12 @@ export default function Home({ environmentInfo }: HomeProps) {
       <section className="space-y-6">
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
           <h1 className="text-2xl font-bold tracking-tight text-white">
-            ASVP · Entorno base reproducible (I1-03)
+            ASVP · Entorno base reproducible (I1-03 / I1-04)
           </h1>
           <p className="mt-2 text-sm text-slate-300">
-            Monolito modular Laravel + Inertia + React sobre PostgreSQL 18 y Docker Compose. El
-            flujo de producto del cupón (I1-04) y la revisión de demo (I1-05) permanecen pendientes.
+            Monolito modular Laravel + Inertia + React sobre PostgreSQL 18 y Docker Compose. Flujo
+            web de verificación de criterios por revisión exacta de commit, con evidencia persistida
+            e importación de reportes de suite.
           </p>
         </div>
 
@@ -52,13 +53,23 @@ export default function Home({ environmentInfo }: HomeProps) {
               Disco de evidencia: {environmentInfo.evidenceDisk} ({environmentInfo.recentRunCount}{' '}
               corridas registradas)
             </div>
+            <div className="mt-1 text-xs text-slate-400">
+              Proyectos: {environmentInfo.projectCount ?? 0} · Verificaciones:{' '}
+              {environmentInfo.verificationRunCount ?? 0}
+            </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <Link
+            href="/projects"
+            className="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500"
+          >
+            Ir a Proyectos y Verificaciones
+          </Link>
           <Link
             href="/smoke-runs"
-            className="inline-flex items-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-500"
+            className="inline-flex items-center rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200 transition hover:bg-slate-800"
           >
             Ver corridas de smoke técnico
           </Link>
