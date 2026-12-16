@@ -13,13 +13,13 @@ export function Layout({ children, currentPath = '/' }: LayoutProps) {
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
             <span className="rounded bg-emerald-500/20 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-300">
-              ASVP · I1-03
+              ASVP · I1
             </span>
             <span className="text-sm font-semibold tracking-tight text-slate-100">
               Autonomous Software Verification Platform
             </span>
           </div>
-          <nav aria-label="Navegación principal" className="flex items-center gap-4 text-sm">
+          <nav aria-label="Navegación principal" className="flex items-center gap-3 text-sm">
             <Link
               href="/"
               className={`rounded px-3 py-1.5 transition ${
@@ -29,6 +29,16 @@ export function Layout({ children, currentPath = '/' }: LayoutProps) {
               }`}
             >
               Inicio
+            </Link>
+            <Link
+              href="/projects"
+              className={`rounded px-3 py-1.5 transition ${
+                currentPath.startsWith('/projects') || currentPath.startsWith('/runs')
+                  ? 'bg-slate-800 font-medium text-white'
+                  : 'text-slate-300 hover:bg-slate-800/60 hover:text-white'
+              }`}
+            >
+              Proyectos
             </Link>
             <Link
               href="/smoke-runs"
